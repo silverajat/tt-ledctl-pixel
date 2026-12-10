@@ -27,8 +27,45 @@ module tb ();
   wire VGND = 1'b0;
 `endif
 
-  // Replace tt_um_example with your module name:
-  tt_um_example user_project (
+  // Named outputs for the test
+  wire ws    = uo_out[0];
+  wire req   = uo_out[1];
+  wire sof   = uo_out[2];
+  wire pwm_a = uo_out[3];
+  wire pwm_b = uo_out[4];
+
+  // WS2812B receiver: decodes the strip signal like an LED would. A high time over 16 cycles is a 1.
+  // rx_byte / rx_pos update and rx_strobe pulses for each byte; a low time over 400 cycles ends a refresh.
+  reg [5:0]  hcnt = 0;
+  reg [13:0] lcnt = 0;
+  reg [7:0]  rx_sh = 0, rx_byte = 0;
+  reg [2:0]  rx_bits = 0;
+  reg [15:0] rx_pos = 0, rx_pos_next = 0;
+  reg        rx_strobe = 0, ws_d = 0;
+  reg [5:0]  last_high = 0;
+  reg [15:0] refreshes = 0;
+  always @(posedge clk) begin
+    ws_d <= ws;
+    rx_strobe <= 0;
+    if (ws) begin hcnt <= hcnt + 1; lcnt <= 0; end
+    else begin
+      if (lcnt != 14'h3FFF) lcnt <= lcnt + 1;
+      if (lcnt == 400 && rx_pos_next != 0) begin refreshes <= refreshes + 1; rx_pos_next <= 0; rx_bits <= 0; end
+    end
+    if (ws_d && !ws) begin                       // falling edge: one bit done
+      last_high <= hcnt;
+      rx_sh <= {rx_sh[6:0], (hcnt > 16)};
+      rx_bits <= rx_bits + 1;
+      if (rx_bits == 7) begin
+        rx_byte <= {rx_sh[6:0], (hcnt > 16)};
+        rx_pos <= rx_pos_next; rx_pos_next <= rx_pos_next + 1; rx_strobe <= 1;
+      end
+      hcnt <= 0;
+    end
+  end
+
+
+  tt_um_silverajat_ledctl_pixel user_project (
 
       // Include power ports for the Gate Level test:
 `ifdef GL_TEST
