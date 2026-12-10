@@ -2,6 +2,9 @@
 
 # ledctl pixel engine: my Tiny Tapeout chip
 
+**Submitted to Tiny Tapeout GF 26g** (GlobalFoundries GF180, 1x1 tile, about 50% used) on 10 December 2026,
+at the NUS *Make Your Own Chip* workshop. All checks pass: cocotb tests, layout, precheck and gate-level tests.
+
 The light engine of my [ledctl](https://github.com/silverajat/ledctl) music-sync LED controller, as a 1x1
 Tiny Tapeout tile: brightness curve, temporal dithering, WS2812B strip output and two star-light PWM channels,
 fed byte by byte by the board's FPGA. It needs no frame memory, so it fits in one tile.
