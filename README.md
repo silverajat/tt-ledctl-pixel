@@ -7,6 +7,8 @@ at the NUS *Make Your Own Chip* workshop. All checks pass: cocotb tests, layout,
 
 ![the chip in 3D](docs/images/gf26g_3d_angle.jpg)
 
+**[Spin it in 3D](https://gds-viewer.tinytapeout.com/?pdk=gf180mcuD&model=https%3A%2F%2Fraw.githubusercontent.com%2Fsilverajat%2Fledctl%2Fmain%2Fchip%2Flayout%2Fgf%2Ftt_um_silverajat_ledctl_pixel.oas)** (Tiny Tapeout's viewer)
+
 | the layout, every cell | in 3D, from above |
 |---|---|
 | ![layout render](docs/images/gf26g_layout_2d.jpg) | ![layout in 3D](docs/images/gf26g_3d.jpg) |
